@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Royal Bakery & Cakes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Royal Bakery & Cakes</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Cakes</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contact Section -->
+  <section class="contact-page">
+    <h1>Contact Us</h1>
+    <p>
+      We’d love to hear from you! Whether you’re planning a celebration, ordering a custom cake, or simply craving something sweet,
+      our team is here to help.
+    </p>
+
+    <div class="contact-container">
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your Name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Your message..." rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h3>Visit Us</h3>
+        <p><strong>Address:</strong> 123 Royal Street, Bakery Town</p>
+        <p><strong>Phone:</strong> +92 300 1234567</p>
+        <p><strong>Email:</strong> hello@royalbakery.com</p>
+
+        <div class="map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.9786585177936!2d67.03715507539365!3d24.80264704773137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e95c7d9b1c3%3A0xe8d3cbd476b2b5a!2sBakery!5e0!3m2!1sen!2s!4v1688567857612!5m2!1sen!2s"
+            width="100%"
+            height="250"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Royal Bakery & Cakes | Baked with ❤️ daily</p>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thank you for contacting us! We’ll get back to you soon.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

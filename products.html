@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Royal Bakery — Products</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="logo">🍰 Royal Bakery</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Cakes</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="products" id="products">
+      <h2>Our Signature Cakes</h2>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="cart-section" id="cart">
+      <h2>Your Cart <span id="cartCount">(0)</span></h2>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <p><strong>Total:</strong> $<span id="cartTotal">0.00</span></p>
+        <button id="checkoutBtn" class="btn-primary">Checkout</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeModal" aria-label="Close">✕</button>
+      <img id="modalImg" src="" alt="">
+      <h3 id="modalName"></h3>
+      <p id="modalDesc"></p>
+      <p class="modal-price">$<span id="modalPrice"></span></p>
+      <div class="modal-actions">
+        <button id="modalAddBtn" class="btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Royal Bakery & Cakes | Baked with ❤️ daily</p>
+  </footer>
+
+  <script>
+    // PRODUCTS — only 3, using your uploaded 800x800 images
+    const products = [
+      {
+        id: 1,
+        name: "Chocolate Drip Cake",
+        price: 30.0,
+        desc: "Rich layers of chocolate cake with velvety ganache and a dramatic drip finish.",
+        img: "800x800-Chef-Alina-Shop-images.png"
+      },
+      {
+        id: 2,
+        name: "Strawberry Shortcake",
+        price: 28.0,
+        desc: "Light vanilla sponge with whipped cream and fresh strawberries.",
+        img: "bakersbrew_hokkaido_strawberry_shortcake_5_0.jpg"
+      },
+      {
+        id: 3,
+        name: "Mixed Berry Cake",
+        price: 32.0,
+        desc: "Delicate sponge layered with berry compote and creamy frosting, topped with seasonal berries.",
+        img: "download%20(1).jfif"
+      }
+    ];
+
+    const cart = [];
+    const productGrid = document.getElementById("productGrid");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cartCount");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    const modal = document.getElementById("productModal");
+    const closeModal = document.getElementById("closeModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalName = document.getElementById("modalName");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalAddBtn = document.getElementById("modalAddBtn");
+
+    let selectedProduct = null;
+
+    function renderProducts() {
+      productGrid.innerHTML = products.map(p => `
+        <article class="product-card">
+          <img src="${p.img}" alt="${p.name}" />
+          <h3>${p.name}</h3>
+          <p class="price">$${p.price.toFixed(2)}</p>
+          <div class="btn-group">
+            <button class="btn-secondary" onclick="openModal(${p.id})">View Details</button>
+            <button class="btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+        cartTotal.textContent = "0.00";
+        cartCount.textContent = "(0)";
+        return;
+      }
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" />
+          <div class="cart-info">
+            <h4>${item.name}</h4>
+            <p>$${item.price.toFixed(2)} × ${item.qty}</p>
+          </div>
+          <div class="cart-actions">
+            <button onclick="decreaseQty(${item.id})">−</button>
+            <button onclick="increaseQty(${item.id})">+</button>
+            <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+      cartTotal.textContent = total.toFixed(2);
+      const count = cart.reduce((s, it) => s + it.qty, 0);
+      cartCount.textContent = `(${count})`;
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...p, qty: 1 });
+      renderCart();
+    }
+    function removeFromCart(id) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx !== -1) cart.splice(idx, 1);
+      renderCart();
+    }
+    function increaseQty(id) {
+      const it = cart.find(i => i.id === id);
+      if (it) it.qty++;
+      renderCart();
+    }
+    function decreaseQty(id) {
+      const it = cart.find(i => i.id === id);
+      if (!it) return;
+      it.qty--;
+      if (it.qty <= 0) removeFromCart(id);
+      renderCart();
+    }
+
+    // Modal
+    function openModal(id) {
+      selectedProduct = products.find(p => p.id === id);
+      modalImg.src = selectedProduct.img;
+      modalName.textContent = selectedProduct.name;
+      modalDesc.textContent = selectedProduct.desc;
+      modalPrice.textContent = selectedProduct.price.toFixed(2);
+      modal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+    closeModal.addEventListener("click", () => {
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
+    });
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+    });
+    modalAddBtn.addEventListener("click", () => {
+      if (selectedProduct) addToCart(selectedProduct.id);
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+      // Simple demo checkout: show summary then clear cart
+      let summary = "Order summary:\n\n";
+      cart.forEach(it => summary += `${it.name} × ${it.qty} — $${(it.price * it.qty).toFixed(2)}\n`);
+      summary += `\nTotal: $${total.toFixed(2)}\n\nThank you for your order!`;
+      alert(summary);
+      cart.length = 0;
+      renderCart();
+    });
+
+    // init
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

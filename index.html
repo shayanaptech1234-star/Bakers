@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Royal Bakery & Cakes — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="logo">🍰 Royal Bakery</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Cakes</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / CAROUSEL -->
+  <header class="hero">
+    <div class="carousel-fade" id="carousel">
+      <div class="slide active">
+        <img src="download%20(2).jfif" alt="Cake 1" />
+      </div>
+      <div class="slide">
+        <img src="download.jfif" alt="Cake 2" />
+      </div>
+      <div class="slide">
+        <img src="SUNCORE_FOODS_BLUEBERRY_EBONY_CARROT_BUTTERCREAM_VANILLA_LAYER_CAKE.jpg" alt="Cake 3" />
+      </div>
+      <button class="carousel-prev" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+      <button class="carousel-next" id="nextBtn" aria-label="Next slide">&#10095;</button>
+    </div>
+
+    <div class="hero-overlay">
+      <h1>Royal Bakery & Cakes</h1>
+      <p>Where Every Bite Feels Like Royalty — handcrafted cakes & pastries made daily.</p>
+      <a class="btn-primary" href="products.html">Shop Cakes</a>
+    </div>
+  </header>
+
+  <!-- ABOUT / SUMMARY -->
+  <section class="summary" id="about">
+    <div class="container">
+      <h2>Our Story</h2>
+      <p>
+        Welcome to <strong>Royal Bakery & Cakes</strong> — family-run, hand-crafted,
+        and passionate about baking. Our cakes blend classic recipes with modern flavors,
+        made with quality ingredients and a sprinkle of love. Try our signature Chocolate Drip Cake,
+        the fresh Strawberry Shortcake, or the Mixed Berry Delight — each bite is a celebration.
+      </p>
+
+      <div class="summary-gallery">
+        <img src="800x800-Chef-Alina-Shop-images.png" alt="Chocolate cake" />
+        <img src="bakersbrew_hokkaido_strawberry_shortcake_5_0.jpg" alt="Strawberry shortcake" />
+        <img src="download%20(1).jfif" alt="Mixed berry cake" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (brief) -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>Visit or call to place an order: <strong>+92 300 1234567</strong> • info@royalbakerycakes.com</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Royal Bakery & Cakes | Baked with ❤️ daily</p>
+  </footer>
+
+  <script>
+    // Smooth fading carousel with manual controls and auto-play
+    (function() {
+      const slides = document.querySelectorAll("#carousel .slide");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      let current = 0;
+      let timer = null;
+      const INTERVAL = 4500; // 4.5s
+
+      function show(index) {
+        slides.forEach((s, i) => {
+          s.classList.toggle("active", i === index);
+        });
+        current = index;
+      }
+
+      function next() {
+        show((current + 1) % slides.length);
+      }
+
+      function prev() {
+        show((current - 1 + slides.length) % slides.length);
+      }
+
+      nextBtn.addEventListener("click", () => {
+        next();
+        resetTimer();
+      });
+      prevBtn.addEventListener("click", () => {
+        prev();
+        resetTimer();
+      });
+
+      function startTimer() {
+        timer = setInterval(next, INTERVAL);
+      }
+      function resetTimer() {
+        clearInterval(timer);
+        startTimer();
+      }
+
+      // start carousel
+      startTimer();
+    })();
+  </script>
+</body>
+</html>
